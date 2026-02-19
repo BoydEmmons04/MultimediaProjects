@@ -1,0 +1,28 @@
+function output = orderedDither(imageFile)
+    img = imread(imageFile);
+    imgGray = rgb2gray(img);
+    imgN = im2double(imgGray); 
+
+    M = [0 8 2 10;
+        12 4 14 6;
+        3 11 1 9;
+        15 7 13 5];
+    D = (M * 1/16);
+
+    [rows, cols] = size(imgN);
+    output = zeros(rows, cols);
+
+    for x = 1:rows
+        for y = 1:cols
+            i = mod(x-1, 4) + 1;
+            j = mod(y-1, 4) + 1;
+
+            if imgN(x, y) > D(i, j)
+                output(x, y) = 1;
+            else
+                output(x, y) = 0;
+            end
+        end
+    end
+    
+end
